@@ -1,0 +1,19 @@
+export interface QuizAnswer {
+  id: string;
+  text: string;
+  isCorrect: boolean;
+}
+
+export interface QuizQuestion {
+  id: string;
+  text: string;
+  order: number;
+  answers: QuizAnswer[];
+}
+
+export interface Quiz {
+  id: string;
+  title: string;
+  description: string | null;
+  questions: QuizQuestion[];
+}
