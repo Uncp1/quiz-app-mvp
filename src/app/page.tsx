@@ -1,29 +1,23 @@
-'use client';
+import QuizList from '@/components/quiz/QuizList';
+import { prisma } from '@/lib/prisma';
 
-import QuizCard from '@/components/quiz/QuizCard';
-import { mockQuizzes } from '@/data/mock-quizzes';
+export default async function HomePage() {
+  const quizzes = await prisma.quiz.findMany({
+    include: { questions: true },
+  });
 
-export default function HomePage() {
-  // test mock cards
-  const handleOnStartClick = (title: string) => {
-    console.log('hi', title);
-  };
+  const quizItems = quizzes.map((quiz) => ({
+    id: quiz.id,
+    title: quiz.title,
+    description: quiz.description,
+    questionsCount: quiz.questions.length,
+  }));
 
   return (
     <main>
       <h2>Hi there</h2>
 
-      {mockQuizzes.map((quiz, index) => {
-        return (
-          <QuizCard
-            key={index}
-            title={quiz.title}
-            description={quiz.description}
-            questionsCount={quiz.questions.length}
-            onStart={() => handleOnStartClick(quiz.title)}
-          ></QuizCard>
-        );
-      })}
+      <QuizList quizzes={quizItems} />
     </main>
   );
 }
